@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Для тебе</title>
+
+  <style>
+    .music-block {
+  margin-top: 15px;
+}
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  border-radius: 50%;
+  filter: blur(0.3px);
+  animation: floatParticle linear infinite;
+}
+
+.container {
+  z-index: 2;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 110vh, 0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translate3d(45px, 45vh, 0) rotate(180deg) scale(1);
+    opacity: 0.45;
+  }
+
+  85% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translate3d(-35px, -120px, 0) rotate(360deg) scale(1.15);
+    opacity: 0;
+  }
+}
+.music-choice {
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fffafc, #ffe3ec);
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      text-align: center;
+      color: #2c2c2c;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 480px;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+    h1, h2 {
+      margin-top: 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 17px;
+      font-weight: 500;
+      max-width: 340px;
+      margin: 12px auto;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      background: #ff5c8a;
+      color: white;
+      cursor: pointer;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      background: #ff3f74;
+      transform: scale(1.05);
+    }
+
+    .choice {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      background: #fff0f5;
+      color: #333;
+    }
+
+    .choice:hover {
+      background: #ffd9e6;
+    }
+
+    .music-choice {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      background: #fff7fa;
+      color: #333;
+      border: 1px solid #ffd9e6;
+    }
+
+    .music-choice:hover {
+      background: #ffe3ec;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: transparent;
+      color: #999;
+      font-size: 14px;
+      padding: 5px 10px;
+    }
+
+    .back-btn:hover {
+      color: #000;
+      transform: none;
+      background: transparent;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .small {
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    #nowPlaying {
+      font-size: 13px;
+      opacity: 0.75;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div id="particles"></div>
+<audio id="bgMusic"></audio>
+
+<div class="container">
+
+  <div class="screen active" id="screen1">
+    <h1>Вітаю</h1>
+
+    <p>Дякую, що ти тут.</p>
+
+    <p>
+      Іноді я не показую ті емоції,
+      які насправді відчуваю.
+    </p>
+
+    <p>
+      Але я зробив це для тебе.
+    </p>
+
+    <button onclick="go(2)">Почати</button>
+
+    <p class="small">Обери музику для цієї екскурсії:</p>
+
+    <div class="music-block">
+  <p class="small">Обери музику:</p>
+
+  <button class="music-choice" onclick="playTrack(0)">Восьмий колір</button>
+  <button class="music-choice" onclick="playTrack(1)">Chase Atlantic – Friends</button>
+  <button class="music-choice" onclick="playTrack(2)">Yearn For You</button>
+  <button class="music-choice" onclick="playTrack(3)">Sam Smith</button>
+  <button class="music-choice" onclick="playTrack(4)">Chase Atlantic – Swim</button>
+</div>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+      🔊 Увімкнути звук
+    </button>
+
+    <p id="nowPlaying"></p>
+
+    <button id="secretBtn" class="choice" style="display: none;" onclick="go(7)">
+      ???
+    </button>
+  </div>
+
+  <div class="screen" id="screen2">
+    <button class="back-btn" onclick="go(1)">← Назад</button>
+
+    <h2>Сьогодні</h2>
+
+    <p>Це невеличка екскурсія.</p>
+
+    <p>Не містом. Не музеєм.</p>
+
+    <p>А тим, як я бачу тебе.</p>
+
+    <p>Що обереш?</p>
+
+    <button class="choice" onclick="go(3)">Галерея</button>
+    <button class="choice" onclick="go(4)">Питання</button>
+  </div>
+
+  <div class="screen" id="screen3">
+    <button class="back-btn" onclick="go(2)">← Назад</button>
+
+    <h2>Галерея</h2>
+
+    <img src="photo1.jpg">
+
+    <p>Перше, що я помітив.</p>
+
+    <p>Це не щось одне.</p>
+
+    <p>
+      Це поєднання —
+      погляду, поведінки, енергії.
+    </p>
+
+    <p>
+      Ти виглядаєш просто.
+      Але відчуваєшся інакше.
+    </p>
+
+    <button onclick="go(5)">Далі →</button>
+  </div>
+
+  <div class="screen" id="screen4">
+    <button class="back-btn" onclick="go(2)">← Назад</button>
+
+    <h2>Маленьке питання</h2>
+
+    <p>
+      Як думаєш,<br>
+      скільки разів ми казали один одному "доброго ранку"?
+    </p>
+
+    <button class="choice" onclick="morningAnswer(false)">8</button>
+    <button class="choice" onclick="morningAnswer(false)">23</button>
+    <button class="choice" onclick="morningAnswer(false)">55</button>
+    <button class="choice" onclick="morningAnswer(true)">173</button>
+
+    <p id="result" class="small"></p>
+
+    <button id="finishQuestionBtn" style="display: none;" onclick="finishQuestion()">
+      Завершити
+    </button>
+  </div>
+
+  <div class="screen" id="screen5">
+    <button class="back-btn" onclick="go(3)">← Назад</button>
+
+    <h2>Галерея</h2>
+
+    <img src="photo2.jpg">
+
+    <p>Речі, які зазвичай ніхто не помічає.</p>
+
+    <p>Але я помітив.</p>
+
+    <p>Як ти реагуєш на прості речі.</p>
+
+    <p>Як дивишся.</p>
+
+    <p>Як говориш.</p>
+
+    <p>Але саме з них складається відчуття.</p>
+
+    <button onclick="go(6)">Далі →</button>
+  </div>
+
+  <div class="screen" id="screen6">
+    <button class="back-btn" onclick="go(5)">← Назад</button>
+
+    <h2>Ще одна деталь</h2>
+
+    <img src="photo3.jpg">
+
+    <p>Є ще одна річ, яку складно пояснити.</p>
+
+    <p>Це твій голос.</p>
+
+    <p>
+      Він не просто приємний.
+      Він заспокоює.
+    </p>
+
+    <p>
+      Іноді здається,
+      що з нього можна було б зробити музику.
+    </p>
+
+    <p>
+      І навіть якщо вона була б тільки для нас —
+      цього вже було б достатньо.
+    </p>
+
+    <button onclick="finishGallery()">Завершити</button>
+  </div>
+
+  <div class="screen" id="screen7">
+    <button class="back-btn" onclick="go(1)">← Назад</button>
+
+    <h2>???</h2>
+
+    <p>
+      Є одна причина,<br>
+      чому я це все зробив.
+    </p>
+
+    <p>Було б простіше написати.</p>
+
+    <p>Але це було б не те.</p>
+
+    <button onclick="go(8)">Далі →</button>
+  </div>
+
+  <div class="screen" id="screen8">
+    <button class="back-btn" onclick="go(7)">← Назад</button>
+
+    <h2>Насправді</h2>
+
+    <img src="photo4.jpg">
+
+    <p>
+      Я хотів показати,<br>
+      що ти для мене не просто людина.
+    </p>
+
+    <p>Що ти залишаєш відчуття,
+яке не проходить,
+навіть коли розмова закінчується.</p>
+
+    <button onclick="go(1)">Завершити</button>
+  </div>
+
+</div>
+
+<script>
+function go(number) {
+  document.querySelector(".screen.active").classList.remove("active");
+  document.getElementById("screen" + number).classList.add("active");
+}
+function createParticles(image) {
+  const particles = document.getElementById("particles");
+  particles.innerHTML = "";
+
+  for (let i = 0; i < 28; i++) {
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+
+    particle.style.backgroundImage = `url(${image})`;
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.top = "0";
+    particle.style.animationDuration = (8 + Math.random() * 8) + "s";
+    particle.style.animationDelay = "-" + (Math.random() * 10) + "s";
+    particle.style.width = (100 + Math.random() * 120) + "px";
+    particle.style.height = particle.style.width;
+
+    particles.appendChild(particle);
+  }
+}
+/* МУЗИКА */
+let tracks = [
+  {
+    name: "Восьмий колір",
+    file: "music1.mp3",
+    particle: "particle1.png"
+  },
+  {
+    name: "Chase Atlantic – Friends",
+    file: "music2.mp3",
+    particle: "particle2.png"
+  },
+  {
+    name: "Yearn For You",
+    file: "music3.mp3",
+    particle: "particle3.png"
+  },
+  {
+    name: "Sam Smith",
+    file: "music4.mp3",
+    particle: "particle4.png"
+  },
+  {
+    name: "Chase Atlantic – Swim",
+    file: "music5.mp3",
+    particle: "particle5.png"
+  }
+];
+
+let currentTrack = 0;
+let musicPlaying = false;
+
+const music = document.getElementById("bgMusic");
+
+music.addEventListener("ended", function () {
+  currentTrack++;
+
+  if (currentTrack >= tracks.length) {
+    currentTrack = 0;
+  }
+
+  playTrack(currentTrack);
+});
+
+function playTrack(index) {
+  currentTrack = index;
+  music.src = tracks[currentTrack].file;
+  music.volume = 0.4;
+  music.play();
+
+  musicPlaying = true;
+
+  document.getElementById("musicBtn").innerText = "🔇 Вимкнути звук";
+  document.getElementById("nowPlaying").innerText =
+    "Зараз грає: " + tracks[currentTrack].name;
+    createParticles(tracks[currentTrack].particle);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+
+  if (!musicPlaying) {
+    if (!music.src) {
+      playTrack(0);
+    } else {
+      music.play();
+      musicPlaying = true;
+      btn.innerText = "🔇 Вимкнути звук";
+    }
+  } else {
+    music.pause();
+    musicPlaying = false;
+    btn.innerText = "🔊 Увімкнути звук";
+  }
+}
+
+/* ПРОХОДЖЕННЯ */
+let galleryDone = false;
+let questionDone = false;
+
+function finishGallery() {
+  galleryDone = true;
+  checkSecret();
+  go(1);
+}
+
+function finishQuestion() {
+  questionDone = true;
+  checkSecret();
+  go(1);
+}
+
+function checkSecret() {
+  if (galleryDone && questionDone) {
+    document.getElementById("secretBtn").style.display = "block";
+  }
+}
+
+/* ПИТАННЯ */
+let wrongMessages = [
+  "Ні, це було б занадто легко 🙂",
+  "Ще більше. Ми не такі прості.",
+  "Ну давай ще 🙂",
+  "Ти чого, хто з нас мавпа? 🙈",
+  "Підказка: число виглядає трохи шалено."
+];
+
+let wrongIndex = 0;
+
+function morningAnswer(isCorrect) {
+  const result = document.getElementById("result");
+  const finishBtn = document.getElementById("finishQuestionBtn");
+
+  if (isCorrect) {
+    result.innerText =
+      "Ого. Так, дійсно. З 24 січня — 173 ранкові вітання. І чомусь навіть така дрібниця для мене має значення.";
+
+    finishBtn.style.display = "inline-block";
+  } else {
+    result.innerText = wrongMessages[wrongIndex];
+    wrongIndex++;
+
+    if (wrongIndex >= wrongMessages.length) {
+      wrongIndex = 0;
+    }
+  }
+}
+</script>
+
+</body>
+</html>
